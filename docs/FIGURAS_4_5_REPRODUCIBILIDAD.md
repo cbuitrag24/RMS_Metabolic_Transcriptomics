@@ -1,5 +1,7 @@
 # Manuscript Figures 4 and 5 — archived data and plotting scripts
 
+This page documents the historical analysis. For the revised manuscript using a score calculated without CKM, see [CKM_REVISION.md](CKM_REVISION.md).
+
 This note identifies the committed files supporting the manuscript figures. It does **not** claim that the figure scripts have been executed or validated.
 
 ## Original archived outputs

@@ -8,6 +8,12 @@ Research repository accompanying a manuscript on concordant metabolic transcript
 
 The study analyses two public GEO datasets: [GSE108022](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE108022) (RNA sequencing; 64 RMS and 5 normal skeletal-muscle samples in the primary analysis) and [GSE28511](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE28511) (microarray; 18 RMS and 3 normal samples). It reports 13 concordantly enriched Hallmark gene sets, a shared set of 16 metabolic genes, and associations of a metabolic principal component with myogenic markers and CKM.
 
+## Revised CKM analysis
+
+The manuscript revision uses a differentiation-related score calculated without CKM.
+See the [reproduction guide](docs/CKM_REVISION.md), [revised Figure 4](results/ckm_revision/Figure_4_CKM_excluded.pdf), [revised Figure 5](results/ckm_revision/Figure_5_CKM_excluded.pdf) and [Table 3](tables/Table_3_Adjusted_Models.md).
+The original Figure 4–5 archive and R scripts 44–47 document the earlier analysis.
+
 ## Manuscript tables
 
 These are Markdown transcriptions of the investigator-supplied manuscript tables; they do not replace the formatted submission documents.
@@ -33,7 +39,7 @@ The manuscript has **three main tables and one supplementary table (S1)**.
 
 ## Reproducibility boundaries
 
-This repository preserves code, derived data and original statistical objects, but **does not yet demonstrate complete end-to-end reproduction from the public GEO inputs**. In particular, the newly committed Figure 4 and 5 plotting scripts have not been executed and compared with the original figure PDFs. Do not treat the presence of a script as evidence that its output has been validated.
+This repository preserves code, derived data and original statistical objects, but **does not yet demonstrate complete end-to-end reproduction from the public GEO inputs**. The revised Figures 4 and 5 and their statistics were regenerated from the filtered TMM input and the archived model frame as described in the revised analysis guide.
 
 ---
 
@@ -81,7 +87,7 @@ See the main repository README for the GEO accession and data source.
 
 The manuscript's 16-gene metabolic PCA (Figure 3) has been reproduced numerically and visually using a **documented reconstruction**, not the lost historical PCA script. The reconstruction is in [scripts/42_reconstruccion_PCA_metabolica_RMS_PENDIENTE_VALIDACION.R](scripts/42_reconstruccion_PCA_metabolica_RMS_PENDIENTE_VALIDACION.R). The filename is retained for continuity; validation results are recorded in [scripts/README.md](scripts/README.md).
 
-**The entire manuscript is not yet reproducible end-to-end.** The 16-gene selection is now traceable to `data/Hallmark_leadingEdge_genes_compartidos.csv` and `scripts/43_verificar_seleccion_16_genes_metabolicos.R` (comparison with Table 2 verified; clean-environment execution not yet established). Scripts and/or provenance still need verification for myogenic-marker correlations, external differentiation score, Figure 4, Figure 5 regression and sensitivity analyses, and full raw-data-to-results execution. See [REPRODUCIBILITY_AUDIT.md](REPRODUCIBILITY_AUDIT.md) for the tracked inventory. Do not interpret script presence as proof of successful rerunning.
+**The entire manuscript is not yet reproducible end-to-end.** The 16-gene selection is now traceable to `data/Hallmark_leadingEdge_genes_compartidos.csv` and `scripts/43_verificar_seleccion_16_genes_metabolicos.R` (comparison with Table 2 verified; clean-environment execution not yet established). The revised differentiation score, Figures 4 and 5, and regression sensitivity analyses were verified from their processed inputs. Full raw-data-to-results execution remains to be established. See [REPRODUCIBILITY_AUDIT.md](REPRODUCIBILITY_AUDIT.md) for the tracked inventory. Do not interpret script presence as proof of successful rerunning.
 
 ## Reproducing the 16-gene metabolic selection
 
