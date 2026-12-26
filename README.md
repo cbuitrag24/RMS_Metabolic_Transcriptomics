@@ -6,13 +6,21 @@
 
 Research repository accompanying a manuscript on concordant metabolic transcriptomic alterations in rhabdomyosarcoma (RMS) compared with normal skeletal muscle.
 
-The study analyses two public GEO datasets: [GSE108022](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE108022) (RNA sequencing; 64 RMS and 5 normal skeletal-muscle samples in the primary analysis) and [GSE28511](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE28511) (microarray; 18 RMS and 3 normal samples). It reports 13 concordantly enriched Hallmark gene sets, a shared set of 16 metabolic genes, and associations of a metabolic principal component with myogenic markers and CKM.
+The tumour–normal comparison uses two public GEO datasets: [GSE108022](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE108022) (RNA sequencing; 64 RMS and 5 normal skeletal-muscle samples in the primary analysis) and [GSE28511](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE28511) (microarray; 18 RMS and 3 normal samples). It reports 13 concordantly enriched Hallmark gene sets, a shared set of 16 metabolic genes, and associations of a metabolic principal component with myogenic markers and CKM.
 
 ## Revised CKM analysis
 
 The manuscript revision uses a differentiation-related score calculated without CKM.
 See the [reproduction guide](docs/CKM_REVISION.md), [revised Figure 4](results/ckm_revision/Figure_4_CKM_excluded.pdf), [revised Figure 5](results/ckm_revision/Figure_5_CKM_excluded.pdf) and [Table 3](tables/Table_3_Adjusted_Models.md).
 The original Figure 4–5 archive and R scripts 44–47 document the earlier analysis.
+
+## External evaluation in E-TABM-1202 (Figure 6)
+
+The association between CKM expression and the fixed 16-gene metabolic score was evaluated in 97 tumours from [BioStudies E-TABM-1202](https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-TABM-1202), using [GPL570 probe annotation](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL570). Four tumours with potentially overlapping identifiers in GSE108022 were excluded before normalisation. Sample overlap could not be confirmed, and additional overlap under different identifiers cannot be ruled out.
+
+- **Reproduce the analysis.** Install the Bioconductor packages `affy` and `hgu133plus2cdf`, then run `Rscript scripts/RMS_validacion_E_TABM_1202.R`. The [R script](scripts/RMS_validacion_E_TABM_1202.R) downloads the Affymetrix object (approximately 233 MB) and saves its outputs in `~/RMS_E_TABM_1202` by default. Set `RMS_VALIDATION_DIR` to use a different directory or reuse a downloaded `E-TABM-1202.eSet.r` file.
+- **Inspect the archived outputs.** See the [97 sample-level observations](results/e_tabm_1202/E_TABM_1202_observations.csv), [Spearman correlation](results/e_tabm_1202/E_TABM_1202_spearman.csv), [fusion-adjusted model](results/e_tabm_1202/E_TABM_1202_adjusted.csv) and [R session information](results/e_tabm_1202/sessionInfo.txt).
+- **Reproduce the figure.** Install `matplotlib`, `pandas` and `scipy`, then run `python scripts/reproduce_figure_6.py` from the repository root. The [plotting script](scripts/reproduce_figure_6.py) uses the archived observations and Spearman summary to write PDF and PNG files to `results/figures/`. See the [published Figure 6 PDF](results/figures/Figura_validacion_RMS_E_TABM_1202.pdf).
 
 ## Manuscript tables
 
